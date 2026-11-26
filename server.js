@@ -52,6 +52,39 @@ app.get('/api/customers/:id/orders', async (req, res) => {
     res.json(result.rows);
 });
 
+app.get('/api/orders/:id', async (req, res) => {
+    const id = Number(req.params.id);
+
+    if (!Number.isInteger(id) || id <= 0 || id > 2147483647) {
+        return res.status(400).json({ error: 'Invalid order ID' });
+    }
+
+    const orderResult = await pool.query(
+        `SELECT id, customer_id, order_date::text AS order_date
+         FROM orders
+         WHERE id = $1`,
+        [id]
+    );
+
+    if (orderResult.rows.length === 0) {
+        return res.status(404).json({ error: 'Order not found' });
+    }
+
+    const itemsResult = await pool.query(
+        `SELECT articles.name AS article_name, order_items.quantity
+         FROM order_items
+         JOIN articles ON articles.id = order_items.article_id
+         WHERE order_items.order_id = $1
+         ORDER BY order_items.id`,
+        [id]
+    );
+
+    res.json({
+        ...orderResult.rows[0],
+        items: itemsResult.rows
+    });
+});
+
 app.listen(port, () => {
     console.log(`Server listening on port ${port}`);
 });
