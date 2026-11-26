@@ -12,6 +12,14 @@ app.get('/', (req, res) => {
     res.send('FloorFlow 2.0');
 });
 
+app.get('/api/customers', async (req, res) => {
+    const result = await pool.query(
+        'SELECT id, name FROM customers ORDER BY name'
+    );
+
+    res.json(result.rows);
+});
+
 app.listen(port, () => {
     console.log(`Server listening on port ${port}`);
 });
