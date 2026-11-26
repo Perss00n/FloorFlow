@@ -4,6 +4,10 @@
   "description": "A simple flooring order application with an AI assistant.",
   "private": true,
   "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --env-file=.env server.js"
+  },
   "dependencies": {
     "express": "^5.3.0",
     "pg": "^8.23.1"
