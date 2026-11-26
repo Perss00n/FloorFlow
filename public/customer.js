@@ -39,8 +39,12 @@ async function loadCustomer() {
 
 for (const order of orders) {
     const item = document.createElement('li');
+    const link = document.createElement('a');
 
-    item.textContent = `Order #${order.id} - ${order.order_date}`;
+    link.href = `order.html?id=${order.id}`;
+    link.textContent = `Order #${order.id} - ${order.order_date}`;
+
+    item.appendChild(link);
     orderList.appendChild(item);
 }
     } catch {
