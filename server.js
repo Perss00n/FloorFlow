@@ -8,9 +8,7 @@ const pool = new pg.Pool({
     connectionString: process.env.DATABASE_URL
 });
 
-app.get('/', (req, res) => {
-    res.send('FloorFlow 2.0');
-});
+app.use(express.static('public'));
 
 app.get('/api/customers', async (req, res) => {
     const result = await pool.query(
