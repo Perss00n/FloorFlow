@@ -45,7 +45,7 @@ app.get('/api/customers/:id/orders', async (req, res) => {
     }
 
     const result = await pool.query(
-        'SELECT id, order_date FROM orders WHERE customer_id = $1 ORDER BY order_date DESC',
+        'SELECT id, order_date::text as order_date FROM orders WHERE customer_id = $1 ORDER BY orders.order_date DESC',
         [id]
     );
 
