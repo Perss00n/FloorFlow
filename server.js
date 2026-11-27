@@ -210,6 +210,24 @@ app.post('/api/assistant/chat', async (req, res) => {
     res.json({ answer, sql });
 });
 
+app.use((error, req, res, next) => {
+    if (res.headersSent) {
+        return next(error);
+    }
+
+    if (error.type === 'entity.parse.failed') {
+        return res.status(400).json({ error: 'Invalid JSON' });
+    }
+
+    if (error.type === 'entity.too.large') {
+        return res.status(413).json({ error: 'Request body is too large' });
+    }
+
+    console.error('Request failed:', error.message);
+
+    res.status(500).json({ error: 'An unexpected error occurred' });
+});
+
 app.listen(port, () => {
     console.log(`Server listening on port ${port}`);
 });
