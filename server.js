@@ -52,6 +52,48 @@ ${schema}`
     ]);
 }
 
+function validateSQL(sql) {
+    if (typeof sql !== 'string' || !/^SELECT\b/i.test(sql.trim())) {
+        throw new Error('Only SELECT queries are allowed');
+    }
+}
+
+async function executeSQL(sql) {
+    validateSQL(sql);
+
+    if (!process.env.AI_DATABASE_URL) {
+        throw new Error('AI_DATABASE_URL is not configured');
+    }
+
+    const client = new pg.Client({
+        connectionString: process.env.AI_DATABASE_URL,
+        connectionTimeoutMillis: 5000
+    });
+
+    try {
+        await client.connect();
+
+        await client.query('BEGIN READ ONLY');
+
+        const result = await client.query({
+            text: sql,
+            queryMode: 'extended'
+        });
+
+        if (result.rows.length > 100) {
+            throw new Error('Too many rows returned');
+        }
+
+        if (Buffer.byteLength(JSON.stringify(result.rows), 'utf8') > 50_000) {
+            throw new Error('Query result is too large');
+        }
+
+        return result.rows;
+    } finally {
+        await client.end();
+    }
+}
+
 app.use(express.static('public'));
 
 app.get('/api/customers', async (req, res) => {
