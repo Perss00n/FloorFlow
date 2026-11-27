@@ -241,6 +241,9 @@ app.get('/api/orders/:id', async (req, res) => {
     });
 });
 
+let assistantBusy = false;
+const assistantRequestTimes = [];
+
 app.post('/api/assistant/chat', async (req, res) => {
     const question = req.body?.question;
 
@@ -254,11 +257,39 @@ app.post('/api/assistant/chat', async (req, res) => {
         });
     }
 
-    const sql = await generateSQL(question.trim());
-    const rows = await executeSQL(sql);
-    const answer = await generateAnswer(question.trim(), rows);
+    if (assistantBusy) {
+        return res.status(429).json({
+            error: 'The assistant is busy. Please try again shortly.'
+        });
+    }
 
-    res.json({ answer, sql });
+    const now = Date.now();
+
+    while (
+        assistantRequestTimes.length > 0 &&
+        now - assistantRequestTimes[0] >= 60_000
+    ) {
+        assistantRequestTimes.shift();
+    }
+
+    if (assistantRequestTimes.length >= 5) {
+        return res.status(429).json({
+            error: 'Too many questions. Please try again later.'
+        });
+    }
+
+    assistantRequestTimes.push(now);
+    assistantBusy = true;
+
+    try {
+        const sql = await generateSQL(question.trim());
+        const rows = await executeSQL(sql);
+        const answer = await generateAnswer(question.trim(), rows);
+
+        res.json({ answer, sql });
+    } finally {
+        assistantBusy = false;
+    }
 });
 
 app.use((error, req, res, next) => {

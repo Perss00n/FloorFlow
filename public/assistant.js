@@ -26,6 +26,12 @@ form.addEventListener('submit', async (event) => {
             body: JSON.stringify({ question })
         });
 
+        if (response.status === 429) {
+            const result = await response.json();
+            assistantMessage.textContent = result.error;
+            return;
+        }
+
         if (!response.ok) {
             throw new Error('Assistant request failed');
         }
