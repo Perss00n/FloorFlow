@@ -16,17 +16,17 @@ async function loadCustomers() {
             return;
         }
 
-for (const customer of customers) {
-    const item = document.createElement('li');
-    const link = document.createElement('a');
+        for (const customer of customers) {
+            const item = document.createElement('li');
+            const link = document.createElement('a');
 
-    link.href = `customer.html?id=${customer.id}`;
-    link.textContent = customer.name;
+            link.href = `customer.html?id=${customer.id}`;
+            link.textContent = customer.name;
 
-    item.appendChild(link);
-    customerList.appendChild(item);
-}
-    } catch (error) {
+            item.appendChild(link);
+            customerList.appendChild(item);
+        }
+    } catch {
         message.textContent = 'Could not load customers.';
     }
 }

@@ -37,16 +37,16 @@ async function loadCustomer() {
             return;
         }
 
-for (const order of orders) {
-    const item = document.createElement('li');
-    const link = document.createElement('a');
+        for (const order of orders) {
+            const item = document.createElement('li');
+            const link = document.createElement('a');
 
-    link.href = `order.html?id=${order.id}`;
-    link.textContent = `Order #${order.id} - ${order.order_date}`;
+            link.href = `order.html?id=${order.id}`;
+            link.textContent = `Order #${order.id} - ${order.order_date}`;
 
-    item.appendChild(link);
-    orderList.appendChild(item);
-}
+            item.appendChild(link);
+            orderList.appendChild(item);
+        }
     } catch {
         message.textContent = 'Could not load customer details.';
     }

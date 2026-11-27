@@ -14,6 +14,7 @@ form.addEventListener('submit', async (event) => {
     }
 
     submitButton.disabled = true;
+    questionInput.disabled = true;
     assistantMessage.textContent = 'Thinking...';
 
     try {
@@ -62,5 +63,6 @@ form.addEventListener('submit', async (event) => {
         assistantMessage.textContent = 'Could not get an answer. Please try again.';
     } finally {
         submitButton.disabled = false;
+        questionInput.disabled = false;
     }
 });
