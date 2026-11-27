@@ -2,11 +2,30 @@ import express from 'express';
 import pg from 'pg';
 import { readFileSync } from 'node:fs';
 
+const requiredEnvironmentVariables = [
+    'DATABASE_URL',
+    'AI_DATABASE_URL',
+    'AZURE_OPENAI_ENDPOINT',
+    'AZURE_OPENAI_API_KEY',
+    'AZURE_OPENAI_DEPLOYMENT'
+];
+
+for (const name of requiredEnvironmentVariables) {
+    if (!process.env[name]?.trim()) {
+        throw new Error(`Missing required environment variable: ${name}`);
+    }
+}
+
 const app = express();
 const port = process.env.PORT || 3000;
 
 const pool = new pg.Pool({
-    connectionString: process.env.DATABASE_URL
+    connectionString: process.env.DATABASE_URL,
+    connectionTimeoutMillis: 5000
+});
+
+pool.on('error', (error) => {
+    console.error('Unexpected database pool error:', error.message);
 });
 
 const schema = readFileSync('schema.sql', 'utf8');
@@ -66,10 +85,6 @@ function validateSQL(sql) {
 
 async function executeSQL(sql) {
     validateSQL(sql);
-
-    if (!process.env.AI_DATABASE_URL) {
-        throw new Error('AI_DATABASE_URL is not configured');
-    }
 
     const client = new pg.Client({
         connectionString: process.env.AI_DATABASE_URL,
