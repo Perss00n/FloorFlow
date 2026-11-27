@@ -4,18 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloorFlow - Customer</title>
+    <link rel="stylesheet" href="styles.css">
     <script src="customer.js" defer></script>
 </head>
 <body>
-    <h1>FloorFlow</h1>
+    <header class="site-header">
+        <div class="header-inner">FloorFlow</div>
+    </header>
 
-    <a href="/">Back to customers</a>
+    <main class="page">
+        <a class="back-link" href="/">Back to customers</a>
+        <h1 id="customer-name"></h1>
 
-    <h2 id="customer-name"></h2>
-
-    <h3>Orders</h3>
-
-    <ul id="orders"></ul>
-    <p id="message"></p>
+        <section class="panel">
+            <h2 class="panel-heading">Orders</h2>
+            <ul id="orders" class="record-list" role="list"></ul>
+            <p id="message" class="message" role="status"></p>
+        </section>
+    </main>
 </body>
 </html>

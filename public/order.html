@@ -4,28 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloorFlow - Order</title>
+    <link rel="stylesheet" href="styles.css">
     <script src="order.js" defer></script>
 </head>
 <body>
-    <h1>FloorFlow</h1>
+    <header class="site-header">
+        <div class="header-inner">FloorFlow</div>
+    </header>
 
-    <a id="back-link" href="/">Back to customers</a>
+    <main class="page">
+        <a id="back-link" class="back-link" href="/">Back to customers</a>
+        <h1 id="order-title"></h1>
+        <p id="order-date" class="order-date"></p>
 
-    <h2 id="order-title"></h2>
-    <p id="order-date"></p>
-
-    <h3>Order items</h3>
-
-    <table>
-        <thead>
-            <tr>
-                <th scope="col">Article</th>
-                <th scope="col">Quantity</th>
-            </tr>
-        </thead>
-        <tbody id="order-items"></tbody>
-    </table>
-
-    <p id="message"></p>
+        <section class="panel">
+            <h2 class="panel-heading">Order items</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Article</th>
+                        <th scope="col">Quantity</th>
+                    </tr>
+                </thead>
+                <tbody id="order-items"></tbody>
+            </table>
+            <p id="message" class="message" role="status"></p>
+        </section>
+    </main>
 </body>
 </html>
