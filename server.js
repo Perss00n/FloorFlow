@@ -1,13 +1,16 @@
 import express from 'express';
 import pg from 'pg';
 import { readFileSync } from 'node:fs';
+import { timingSafeEqual } from 'node:crypto';
 
 const requiredEnvironmentVariables = [
     'DATABASE_URL',
     'AI_DATABASE_URL',
     'AZURE_OPENAI_ENDPOINT',
     'AZURE_OPENAI_API_KEY',
-    'AZURE_OPENAI_DEPLOYMENT'
+    'AZURE_OPENAI_DEPLOYMENT',
+    'DEMO_USERNAME',
+    'DEMO_PASSWORD'
 ];
 
 for (const name of requiredEnvironmentVariables) {
@@ -132,6 +135,33 @@ ${JSON.stringify(rows)}`
         }
     ]);
 }
+
+const expectedCredentials = Buffer.from(
+    `${process.env.DEMO_USERNAME}:${process.env.DEMO_PASSWORD}`,
+    'utf8'
+);
+
+app.use((req, res, next) => {
+    const authorization = req.headers.authorization;
+
+    if (authorization?.startsWith('Basic ')) {
+        const credentials = Buffer.from(
+            authorization.slice(6),
+            'base64'
+        );
+
+        if (
+            credentials.length === expectedCredentials.length &&
+            timingSafeEqual(credentials, expectedCredentials)
+        ) {
+            return next();
+        }
+    }
+
+    res.set('WWW-Authenticate', 'Basic realm="FloorFlow Demo", charset="UTF-8"');
+
+    res.status(401).json({ error: 'Authentication required' });
+});
 
 app.use(express.static('public'));
 app.use(express.json({ limit: '10kb' }));
