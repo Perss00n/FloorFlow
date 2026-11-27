@@ -6,6 +6,7 @@
     <title>FloorFlow - Customers</title>
     <link rel="stylesheet" href="styles.css">
     <script src="index.js" defer></script>
+    <script src="assistant.js" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -15,9 +16,35 @@
     <main class="page">
         <h1>Customers</h1>
 
-        <div class="panel">
-            <ul id="customers" class="record-list" role="list"></ul>
-            <p id="message" class="message" role="status"></p>
+        <div class="overview-layout">
+            <div class="panel">
+                <ul id="customers" class="record-list" role="list"></ul>
+                <p id="message" class="message" role="status"></p>
+            </div>
+
+            <section class="panel assistant">
+                <h2>AI Assistant</h2>
+
+                <p>Ask questions about customers, orders and sales.</p>
+
+                <form id="assistant-form">
+                    <label for="question">Your question</label>
+
+                    <textarea
+                        id="question"
+                        rows="3"
+                        maxlength="1000"
+                        placeholder="How much have we sold in total?"
+                        required
+                    ></textarea>
+
+                    <button type="submit">Ask assistant</button>
+                </form>
+
+                <p id="assistant-message" role="status"></p>
+
+                <div id="chat-messages"></div>
+            </section>
         </div>
     </main>
 </body>

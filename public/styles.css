@@ -182,6 +182,132 @@ td:last-child {
     padding: 18px var(--panel-padding);
 }
 
+.overview-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.assistant {
+    padding: var(--panel-padding);
+}
+
+.assistant h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.assistant > p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+#assistant-form {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#assistant-form label {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+#question {
+    width: 100%;
+    resize: vertical;
+    border: 1px solid #aebeb7;
+    border-radius: 7px;
+    padding: 12px;
+    font: inherit;
+    color: var(--ink);
+}
+
+#assistant-form button {
+    justify-self: start;
+    border: 0;
+    border-radius: 6px;
+    background: var(--accent);
+    color: white;
+    padding: 11px 17px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#assistant-form button:hover {
+    background: #0d5953;
+}
+
+#assistant-form button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+#question:focus-visible,
+#assistant-form button:focus-visible,
+.chat-message summary:focus-visible {
+    outline: 3px solid #bc6c1e;
+    outline-offset: 4px;
+}
+
+#assistant-message:empty {
+    display: none;
+}
+
+#chat-messages {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.chat-message {
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+.chat-message:first-child {
+    margin-top: 20px;
+}
+
+.chat-message h3 {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: 0.9rem;
+}
+
+.chat-message p {
+    margin: 0;
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+}
+
+.chat-message details {
+    margin-top: 12px;
+    font-size: 0.8rem;
+}
+
+.chat-message summary {
+    cursor: pointer;
+    color: var(--accent);
+}
+
+.chat-message pre {
+    background: var(--background);
+    border-radius: 6px;
+    padding: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+    .overview-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+}
+
 @media (max-width: 700px) {
     :root {
         --gutter: 20px;
