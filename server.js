@@ -94,6 +94,24 @@ async function executeSQL(sql) {
     }
 }
 
+async function generateAnswer(question, rows) {
+    return await askAI([
+        {
+            role: 'system',
+            content: `Answer the user's question using only the provided database result.
+Do not invent information.
+Use natural language and express monetary amounts in SEK.`
+        },
+        {
+            role: 'user',
+            content: `Question: ${question}
+
+Database result:
+${JSON.stringify(rows)}`
+        }
+    ]);
+}
+
 app.use(express.static('public'));
 
 app.get('/api/customers', async (req, res) => {
