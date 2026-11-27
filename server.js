@@ -16,6 +16,7 @@ async function askAI(messages) {
         `${process.env.AZURE_OPENAI_ENDPOINT}/openai/v1/chat/completions`,
         {
             method: 'POST',
+            signal: AbortSignal.timeout(30_000),
             headers: {
                 'Content-Type': 'application/json',
                 'api-key': process.env.AZURE_OPENAI_API_KEY
@@ -32,8 +33,13 @@ async function askAI(messages) {
     }
 
     const result = await response.json();
+    const content = result.choices?.[0]?.message?.content;
 
-    return result.choices[0].message.content;
+    if (typeof content !== 'string' || !content.trim()) {
+        throw new Error('Azure OpenAI returned an empty or invalid response');
+    }
+
+    return content;
 }
 
 async function generateSQL(question) {
