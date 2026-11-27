@@ -1,5 +1,6 @@
 import express from 'express';
 import pg from 'pg';
+import { readFileSync } from 'node:fs';
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -7,6 +8,8 @@ const port = process.env.PORT || 3000;
 const pool = new pg.Pool({
     connectionString: process.env.DATABASE_URL
 });
+
+const schema = readFileSync('schema.sql', 'utf8');
 
 async function askAI(messages) {
     const response = await fetch(
@@ -31,6 +34,22 @@ async function askAI(messages) {
     const result = await response.json();
 
     return result.choices[0].message.content;
+}
+
+async function generateSQL(question) {
+    return await askAI([
+        {
+            role: 'system',
+            content: `You translate English questions into one PostgreSQL SELECT query.
+
+Database schema:
+${schema}`
+        },
+        {
+            role: 'user',
+            content: question
+        }
+    ]);
 }
 
 app.use(express.static('public'));
