@@ -113,6 +113,7 @@ ${JSON.stringify(rows)}`
 }
 
 app.use(express.static('public'));
+app.use(express.json({ limit: '10kb' }));
 
 app.get('/api/customers', async (req, res) => {
     const result = await pool.query(
@@ -187,6 +188,26 @@ app.get('/api/orders/:id', async (req, res) => {
         ...orderResult.rows[0],
         items: itemsResult.rows
     });
+});
+
+app.post('/api/assistant/chat', async (req, res) => {
+    const question = req.body?.question;
+
+    if (
+        typeof question !== 'string' ||
+        question.trim().length === 0 ||
+        question.length > 1000
+    ) {
+        return res.status(400).json({
+            error: 'Question must contain between 1 and 1000 characters'
+        });
+    }
+
+    const sql = await generateSQL(question.trim());
+    const rows = await executeSQL(sql);
+    const answer = await generateAnswer(question.trim(), rows);
+
+    res.json({ answer, sql });
 });
 
 app.listen(port, () => {
