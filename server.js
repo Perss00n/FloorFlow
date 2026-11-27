@@ -8,6 +8,31 @@ const pool = new pg.Pool({
     connectionString: process.env.DATABASE_URL
 });
 
+async function askAI(messages) {
+    const response = await fetch(
+        `${process.env.AZURE_OPENAI_ENDPOINT}/openai/v1/chat/completions`,
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'api-key': process.env.AZURE_OPENAI_API_KEY
+            },
+            body: JSON.stringify({
+                model: process.env.AZURE_OPENAI_DEPLOYMENT,
+                messages
+            })
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error(`Azure OpenAI request failed: ${response.status}`);
+    }
+
+    const result = await response.json();
+
+    return result.choices[0].message.content;
+}
+
 app.use(express.static('public'));
 
 app.get('/api/customers', async (req, res) => {
