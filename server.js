@@ -168,7 +168,7 @@ app.use(express.json({ limit: '10kb' }));
 
 app.get('/api/customers', async (req, res) => {
     const result = await pool.query(
-        'SELECT id, name FROM customers ORDER BY name'
+        'SELECT id, name, email, phone FROM customers ORDER BY name'
     );
 
     res.json(result.rows);
@@ -182,7 +182,7 @@ app.get('/api/customers/:id', async (req, res) => {
     }
 
     const result = await pool.query(
-        'SELECT id, name FROM customers WHERE id = $1',
+        'SELECT id, name, email, phone FROM customers WHERE id = $1',
         [id]
     );
 
@@ -201,7 +201,17 @@ app.get('/api/customers/:id/orders', async (req, res) => {
     }
 
     const result = await pool.query(
-        'SELECT id, order_date::text as order_date FROM orders WHERE customer_id = $1 ORDER BY orders.order_date DESC',
+        `SELECT
+            o.id,
+            o.order_number,
+            o.order_date::text AS order_date,
+            o.status,
+            COALESCE(SUM(oi.quantity * oi.unit_price), 0) AS order_total
+         FROM orders o
+         LEFT JOIN order_items oi ON oi.order_id = o.id
+         WHERE o.customer_id = $1
+         GROUP BY o.id
+         ORDER BY o.order_date DESC`,
         [id]
     );
 
@@ -216,9 +226,21 @@ app.get('/api/orders/:id', async (req, res) => {
     }
 
     const orderResult = await pool.query(
-        `SELECT id, customer_id, order_date::text AS order_date
-         FROM orders
-         WHERE id = $1`,
+        `SELECT
+            o.id,
+            o.customer_id,
+            o.order_number,
+            o.order_date::text AS order_date,
+            o.status,
+            c.name AS customer_name,
+            c.email,
+            c.phone,
+            COALESCE(SUM(oi.quantity * oi.unit_price), 0) AS order_total
+         FROM orders o
+         JOIN customers c ON c.id = o.customer_id
+         LEFT JOIN order_items oi ON oi.order_id = o.id
+         WHERE o.id = $1
+         GROUP BY o.id, c.id`,
         [id]
     );
 
@@ -227,11 +249,17 @@ app.get('/api/orders/:id', async (req, res) => {
     }
 
     const itemsResult = await pool.query(
-        `SELECT articles.name AS article_name, order_items.quantity
-         FROM order_items
-         JOIN articles ON articles.id = order_items.article_id
-         WHERE order_items.order_id = $1
-         ORDER BY order_items.id`,
+        `SELECT
+            a.name AS article_name,
+            a.article_number,
+            a.unit,
+            oi.quantity,
+            oi.unit_price,
+            oi.quantity * oi.unit_price AS line_total
+         FROM order_items oi
+         JOIN articles a ON a.id = oi.article_id
+         WHERE oi.order_id = $1
+         ORDER BY oi.id`,
         [id]
     );
 
