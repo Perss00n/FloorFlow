@@ -7,7 +7,6 @@
     --border: #dfe5e3;
     --row-border: #edf0ee;
     --background: #f5f6f3;
-    --page-width: 64rem;
     --gutter: 32px;
     --panel-padding: 26px;
     font-family: "Segoe UI", system-ui, sans-serif;
@@ -21,6 +20,9 @@
 }
 
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     margin: 0;
 }
 
@@ -32,7 +34,7 @@ body {
 .header-inner,
 .page,
 .site-footer {
-    max-width: var(--page-width);
+    max-width: 1248px;
     margin-inline: auto;
     padding-inline: var(--gutter);
 }
@@ -40,17 +42,14 @@ body {
 .header-inner {
     display: flex;
     align-items: center;
+    gap: 44px;
     min-height: 84px;
-}
-
-body:not(.customers-home, .customer-details-page, .order-details-page) .header-inner,
-.brand {
-    font-size: 1.35rem;
-    font-weight: 700;
-    letter-spacing: -0.04em;
+    padding-block: 18px;
 }
 
 .page {
+    flex: 1;
+    width: 100%;
     padding-block: 38px 60px;
 }
 
@@ -62,8 +61,7 @@ h1 {
     overflow-wrap: anywhere;
 }
 
-h1:empty,
-.order-date:empty {
+h1:empty {
     display: none;
 }
 
@@ -87,43 +85,17 @@ a:focus-visible,
 
 .back-link {
     display: inline-block;
-    margin-bottom: 20px;
-    font-size: 0.875rem;
+    margin: 27px 0 0;
+    font-size: 0.85rem;
     font-weight: 600;
 }
 
-.order-date {
-    margin: 8px 0 0;
-    color: var(--muted);
-    overflow-wrap: anywhere;
-}
-
 .panel {
-    margin-top: 24px;
     background: white;
     border: 1px solid var(--border);
     border-radius: 12px;
     box-shadow: 0 2px 3px #172b3a03;
     overflow: hidden;
-}
-
-.panel-heading {
-    padding: 20px var(--panel-padding);
-}
-
-.panel-heading,
-.directory-heading h2,
-.orders-heading h2 {
-    margin: 0;
-    font-size: 1.1rem;
-    line-height: 1.4;
-    letter-spacing: -0.015em;
-}
-
-.panel-heading,
-.directory-heading,
-.orders-heading {
-    border-bottom: 1px solid var(--border);
 }
 
 .customer-list {
@@ -148,49 +120,22 @@ th {
     border-bottom: 1px solid var(--border);
     background: #f9faf8;
     color: var(--muted);
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: 600;
+    letter-spacing: 0.025em;
     text-align: left;
 }
 
 td {
-    padding-block: 18px;
+    padding-block: 23px;
     overflow-wrap: anywhere;
 }
 
-table:not(.customer-orders, .items-table) tbody tr + tr td {
-    border-top: 1px solid var(--row-border);
-}
-
 th:last-child,
-td:last-child {
-    width: 1%;
+td:last-child,
+.amount {
     text-align: right;
     font-variant-numeric: tabular-nums;
-}
-
-.message {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.9rem;
-}
-
-.message:not(:empty) {
-    padding: 18px var(--panel-padding);
-}
-
-.customers-home,
-.customer-details-page,
-.order-details-page {
-    --page-width: 1248px;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-:is(.customers-home, .customer-details-page, .order-details-page) .header-inner {
-    gap: 44px;
-    padding-block: 18px;
 }
 
 .brand {
@@ -198,6 +143,9 @@ td:last-child {
     align-items: center;
     gap: 11px;
     color: white;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
     text-decoration: none;
 }
 
@@ -238,11 +186,6 @@ td:last-child {
     font-size: 0.8rem;
 }
 
-:is(.customers-home, .customer-details-page, .order-details-page) .page {
-    flex: 1;
-    width: 100%;
-}
-
 .page-heading {
     margin-bottom: 30px;
 }
@@ -272,12 +215,12 @@ td:last-child {
 
 .overview-layout > .panel {
     min-width: 0;
-    margin-top: 0;
 }
 
 .directory-heading,
 .orders-heading {
     padding: 24px var(--panel-padding);
+    border-bottom: 1px solid var(--border);
 }
 
 .directory-heading h2,
@@ -285,6 +228,10 @@ td:last-child {
     display: flex;
     align-items: center;
     gap: 10px;
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
 }
 
 .directory-heading p,
@@ -324,11 +271,13 @@ td:last-child {
     padding: 24px var(--panel-padding);
 }
 
-.customer-row:hover {
+.customer-row:hover,
+tbody tr:hover {
     background: #fafcfb;
 }
 
-.customer-row:not(:last-child) {
+.customer-row:not(:last-child),
+tbody tr:not(:last-child) {
     border-bottom: 1px solid var(--row-border);
 }
 
@@ -392,17 +341,8 @@ td:last-child {
 }
 
 .breadcrumbs a,
-:is(.customer-details-page, .order-details-page) .back-link {
+.back-link {
     text-decoration: none;
-}
-
-:is(.customer-details-page, .order-details-page) .back-link {
-    margin: 27px 0 0;
-    font-size: 0.85rem;
-}
-
-:is(.customer-details-page, .order-details-page) .panel {
-    margin-top: 0;
 }
 
 .contact-panel {
@@ -430,28 +370,6 @@ td:last-child {
     margin: 0;
     font-size: 0.9rem;
     overflow-wrap: anywhere;
-}
-
-:is(.customer-orders, .items-table) th {
-    font-size: 0.7rem;
-    letter-spacing: 0.025em;
-}
-
-:is(.customer-orders, .items-table) th:last-child,
-:is(.customer-orders, .items-table) td:last-child {
-    width: auto;
-}
-
-:is(.customer-orders, .items-table) td {
-    padding-block: 23px;
-}
-
-:is(.customer-orders, .items-table) tbody tr:not(:last-child) {
-    border-bottom: 1px solid var(--row-border);
-}
-
-:is(.customer-orders, .items-table) tbody tr:hover {
-    background: #fafcfb;
 }
 
 .customer-orders td a,
@@ -525,11 +443,6 @@ td:last-child {
 
 .items-table td:first-child {
     width: 42%;
-}
-
-.items-table .amount {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
 }
 
 .status {
@@ -696,7 +609,6 @@ td:last-child {
     background: #f5f7f4;
     padding: 12px;
     white-space: pre-wrap;
-    overflow-wrap: anywhere;
 }
 
 .site-footer {
@@ -755,8 +667,8 @@ td:last-child {
         align-self: start;
     }
 
-    :is(.customer-orders, .items-table) th,
-    :is(.customer-orders, .items-table) td {
+    th,
+    td {
         padding-inline: 20px;
     }
 
@@ -781,21 +693,14 @@ td:last-child {
     }
 
     .header-inner {
-        min-height: 74px;
-    }
-
-    :is(.customers-home, .customer-details-page, .order-details-page) .header-inner {
         justify-content: space-between;
         gap: 15px;
+        min-height: 74px;
         padding-block: 16px;
     }
 
     .page {
         padding-block: 28px 40px;
-    }
-
-    td {
-        padding-block: 14px;
     }
 
     .directory-heading,
@@ -829,7 +734,7 @@ td:last-child {
         padding: 24px;
     }
 
-    :is(.customer-orders, .items-table) thead {
+    thead {
         position: absolute;
         width: 1px;
         height: 1px;
@@ -837,28 +742,28 @@ td:last-child {
         clip-path: inset(50%);
     }
 
-    :is(.customer-orders, .items-table) tbody {
+    tbody {
         display: block;
     }
 
-    :is(.customer-orders, .items-table) tbody tr {
+    tbody tr {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px 12px;
         padding: 20px;
     }
 
-    :is(.customer-orders, .items-table) tbody tr:not(:last-child) {
+    tbody tr:not(:last-child) {
         border-bottom: 1px solid var(--border);
     }
 
-    :is(.customer-orders, .items-table) tbody td {
+    tbody td {
         display: block;
         padding: 0;
         text-align: left;
     }
 
-    :is(.customer-orders, .items-table) td::before {
+    td::before {
         display: block;
         margin-bottom: 5px;
         color: var(--muted);
@@ -867,7 +772,8 @@ td:last-child {
         content: attr(data-label) / "";
     }
 
-    .items-table tbody .amount {
+    tbody td:last-child,
+    tbody .amount {
         text-align: left;
     }
 
