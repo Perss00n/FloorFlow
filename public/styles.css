@@ -43,7 +43,7 @@ body {
     min-height: 84px;
 }
 
-body:not(.customers-home) .header-inner,
+body:not(.customers-home, .customer-details-page) .header-inner,
 .brand {
     font-size: 1.35rem;
     font-weight: 700;
@@ -112,7 +112,8 @@ a:focus-visible,
 }
 
 .panel-heading,
-.directory-heading h2 {
+.directory-heading h2,
+.orders-heading h2 {
     margin: 0;
     font-size: 1.1rem;
     line-height: 1.4;
@@ -120,37 +121,15 @@ a:focus-visible,
 }
 
 .panel-heading,
-.directory-heading {
+.directory-heading,
+.orders-heading {
     border-bottom: 1px solid var(--border);
 }
 
-.record-list,
 .customer-list {
     margin: 0;
     padding: 0;
     list-style: none;
-}
-
-.record-list li + li {
-    border-top: 1px solid var(--row-border);
-}
-
-.record-list a {
-    display: block;
-    padding: 18px var(--panel-padding);
-    font-weight: 600;
-    text-decoration: none;
-    overflow-wrap: anywhere;
-}
-
-.record-list a:hover,
-.record-list a:focus-visible {
-    background: #fafcfb;
-    text-decoration-line: underline;
-}
-
-.record-list a:focus-visible {
-    outline-offset: -5px;
 }
 
 table {
@@ -179,7 +158,7 @@ td {
     overflow-wrap: anywhere;
 }
 
-tbody tr + tr td {
+table:not(.customer-orders) tbody tr + tr td {
     border-top: 1px solid var(--row-border);
 }
 
@@ -200,14 +179,15 @@ td:last-child {
     padding: 18px var(--panel-padding);
 }
 
-.customers-home {
+.customers-home,
+.customer-details-page {
     --page-width: 1248px;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
 }
 
-.customers-home .header-inner {
+:is(.customers-home, .customer-details-page) .header-inner {
     gap: 44px;
     padding-block: 18px;
 }
@@ -246,6 +226,7 @@ td:last-child {
 }
 
 .nav-link[aria-current="page"],
+.nav-link.active,
 .nav-link:hover {
     background: #304452;
 }
@@ -256,7 +237,7 @@ td:last-child {
     font-size: 0.8rem;
 }
 
-.customers-home .page {
+:is(.customers-home, .customer-details-page) .page {
     flex: 1;
     width: 100%;
 }
@@ -293,17 +274,20 @@ td:last-child {
     margin-top: 0;
 }
 
-.directory-heading {
+.directory-heading,
+.orders-heading {
     padding: 24px var(--panel-padding);
 }
 
-.directory-heading h2 {
+.directory-heading h2,
+.orders-heading h2 {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.directory-heading p {
+.directory-heading p,
+.orders-heading p {
     margin: 5px 0 0;
     color: var(--muted);
     font-size: 0.8rem;
@@ -322,7 +306,8 @@ td:last-child {
     font-weight: 600;
 }
 
-.directory-state {
+.directory-state,
+.orders-state {
     margin: 0;
     padding: 48px var(--panel-padding);
     color: var(--muted);
@@ -382,6 +367,128 @@ td:last-child {
 
 .customer-contact p + p {
     margin-top: 4px;
+}
+
+.breadcrumbs {
+    margin-bottom: 27px;
+    font-size: 0.8rem;
+}
+
+.breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    color: var(--muted);
+    list-style: none;
+}
+
+.breadcrumbs li + li::before {
+    padding-right: 7px;
+    color: #8b999e;
+    content: "/";
+}
+
+.breadcrumbs a,
+.customer-details-page .back-link {
+    text-decoration: none;
+}
+
+.customer-details-page .back-link {
+    margin: 27px 0 0;
+    font-size: 0.85rem;
+}
+
+.customer-details-page .panel {
+    margin-top: 0;
+}
+
+.contact-panel {
+    margin-bottom: 26px;
+    padding: 24px var(--panel-padding);
+}
+
+.contact-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 35px;
+    margin: 0;
+}
+
+.contact-details dt {
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.contact-details dd {
+    margin: 0;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.customer-orders th {
+    font-size: 0.7rem;
+    letter-spacing: 0.025em;
+}
+
+.customer-orders th:last-child,
+.customer-orders td:last-child {
+    width: auto;
+}
+
+.customer-orders td {
+    padding-block: 23px;
+}
+
+.customer-orders tbody tr:not(:last-child) {
+    border-bottom: 1px solid var(--row-border);
+}
+
+.customer-orders tbody tr:hover {
+    background: #fafcfb;
+}
+
+.customer-orders td a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-size: 0.7rem;
+    line-height: 1.5;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status::before {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    content: "";
+}
+
+.status-completed {
+    background: #eaf5ee;
+    color: #25634b;
+}
+
+.status-pending {
+    background: #fff3d9;
+    color: #825811;
+}
+
+.status-cancelled {
+    background: #f9ebec;
+    color: #91464c;
 }
 
 .assistant {
@@ -533,6 +640,7 @@ td:last-child {
     background: #fff3d9;
 }
 
+.sr-only,
 .skip-link:not(:focus) {
     position: absolute;
     width: 1px;
@@ -571,6 +679,11 @@ td:last-child {
         align-self: start;
     }
 
+    .customer-orders th,
+    .customer-orders td {
+        padding-inline: 20px;
+    }
+
     .workspace-label {
         display: none;
     }
@@ -586,7 +699,7 @@ td:last-child {
         min-height: 74px;
     }
 
-    .customers-home .header-inner {
+    :is(.customers-home, .customer-details-page) .header-inner {
         justify-content: space-between;
         gap: 15px;
         padding-block: 16px;
@@ -596,17 +709,63 @@ td:last-child {
         padding-block: 28px 40px;
     }
 
-    .record-list a,
     td {
         padding-block: 14px;
     }
 
-    .directory-heading {
+    .directory-heading,
+    .orders-heading {
         padding-block: 21px;
     }
 
     .customer-row {
         padding-block: 22px;
+    }
+
+    .contact-panel {
+        padding-block: 22px;
+    }
+
+    .contact-details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .customer-orders thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .customer-orders tbody {
+        display: block;
+    }
+
+    .customer-orders tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 12px;
+        padding: 20px;
+    }
+
+    .customer-orders tbody tr:not(:last-child) {
+        border-bottom: 1px solid var(--border);
+    }
+
+    .customer-orders tbody td {
+        display: block;
+        padding: 0;
+        text-align: left;
+    }
+
+    .customer-orders td::before {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--muted);
+        font-size: 0.7rem;
+        font-weight: 500;
+        content: attr(data-label) / "";
     }
 
     .assistant {

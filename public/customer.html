@@ -3,24 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FloorFlow - Customer</title>
+    <title>Customer | FloorFlow</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <script src="customer.js" defer></script>
 </head>
-<body>
+<body class="customer-details-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
-        <div class="header-inner">FloorFlow</div>
+        <div class="header-inner">
+            <a class="brand" href="/">
+                <span class="brand-mark" aria-hidden="true">F</span>FloorFlow
+            </a>
+            <nav aria-label="Main navigation">
+                <a class="nav-link active" href="/">Customers</a>
+            </nav>
+            <span class="workspace-label">Customer &amp; order workspace</span>
+        </div>
     </header>
 
-    <main class="page">
-        <a class="back-link" href="/">Back to customers</a>
-        <h1 id="customer-name"></h1>
+    <main id="main-content" class="page">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol role="list">
+                <li><a href="/">Customers</a></li>
+                <li aria-current="page">Customer details</li>
+            </ol>
+        </nav>
 
-        <section class="panel">
-            <h2 class="panel-heading">Orders</h2>
-            <ul id="orders" class="record-list" role="list"></ul>
-            <p id="message" class="message" role="status"></p>
+        <header class="page-heading">
+            <p class="eyebrow">Customer details</p>
+            <h1 id="customer-name">Customer</h1>
+            <p class="page-description">Contact details and a clear view of every order.</p>
+        </header>
+
+        <section id="customer-contact" class="panel contact-panel" aria-label="Customer contact information" hidden>
+            <dl class="contact-details">
+                <div>
+                    <dt>Email address</dt>
+                    <dd id="customer-email"></dd>
+                </div>
+                <div>
+                    <dt>Phone number</dt>
+                    <dd id="customer-phone"></dd>
+                </div>
+            </dl>
         </section>
+
+        <section class="panel" aria-labelledby="orders-heading">
+            <div id="orders-header" class="orders-heading" hidden>
+                <h2 id="orders-heading">
+                    Orders <span id="order-count" class="count" hidden></span>
+                </h2>
+                <p>All statuses · Newest first · SEK excluding VAT</p>
+            </div>
+
+            <p id="message" class="orders-state" role="status">Loading customer…</p>
+
+            <table id="orders-table" class="customer-orders" role="table" hidden>
+                <caption class="sr-only">Orders for this customer. All amounts are SEK excluding VAT.</caption>
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th scope="col" role="columnheader">Order number</th>
+                        <th scope="col" role="columnheader">Status</th>
+                        <th scope="col" role="columnheader">Created</th>
+                        <th scope="col" role="columnheader">Order total</th>
+                    </tr>
+                </thead>
+                <tbody id="orders" role="rowgroup"></tbody>
+            </table>
+        </section>
+
+        <a class="back-link" href="/">← Back to customers</a>
+
+        <noscript>
+            <p class="notice">JavaScript is required to load this customer. Please enable it and reload this page.</p>
+        </noscript>
     </main>
+
+    <footer class="site-footer">
+        <span>FloorFlow · Built for the work you do.</span>
+        <span>All prices in SEK, excluding VAT.</span>
+    </footer>
 </body>
 </html>
