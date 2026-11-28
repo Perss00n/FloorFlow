@@ -69,6 +69,7 @@ async function generateSQL(question) {
         {
             role: 'system',
             content: `You translate English questions into one PostgreSQL SELECT query.
+Sales refer to completed orders unless otherwise specified.
 
 Database schema:
 ${schema}`
@@ -124,7 +125,7 @@ async function generateAnswer(question, rows) {
             role: 'system',
             content: `Answer the user's question using only the provided database result.
 Do not invent information.
-Use natural language and express monetary amounts in SEK.`
+Use natural language and express monetary amounts in SEK excluding VAT.`
         },
         {
             role: 'user',
