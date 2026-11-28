@@ -3,31 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FloorFlow - Customers</title>
+    <meta name="description" content="Browse your flooring customers and their order history with FloorFlow.">
+    <title>Customers | FloorFlow</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <script src="index.js" defer></script>
     <script src="assistant.js" defer></script>
 </head>
-<body>
+<body class="customers-home">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
-        <div class="header-inner">FloorFlow</div>
+        <div class="header-inner">
+            <a class="brand" href="/">
+                <span class="brand-mark" aria-hidden="true">F</span>FloorFlow
+            </a>
+            <nav aria-label="Main navigation">
+                <a class="nav-link" href="/" aria-current="page">Customers</a>
+            </nav>
+            <span class="workspace-label">Customer &amp; order workspace</span>
+        </div>
     </header>
 
-    <main class="page">
-        <h1>Customers</h1>
+    <main id="main-content" class="page">
+        <header class="page-heading">
+            <p class="eyebrow">Your workspace</p>
+            <h1>Customers</h1>
+            <p class="page-description">Good work starts with knowing your customers. Find their details and order history here.</p>
+        </header>
 
         <div class="overview-layout">
-            <div class="panel">
-                <ul id="customers" class="record-list" role="list"></ul>
-                <p id="message" class="message" role="status"></p>
-            </div>
+            <section class="panel" aria-labelledby="directory-heading">
+                <div class="directory-heading">
+                    <h2 id="directory-heading">
+                        Customer directory <span id="customer-count" class="count" hidden></span>
+                    </h2>
+                    <p>Select a customer to view their orders.</p>
+                </div>
+                <p id="message" class="directory-state" role="status">Loading customers…</p>
+                <ul id="customers" class="customer-list" role="list"></ul>
+            </section>
 
-            <section class="panel assistant">
-                <h2>AI Assistant</h2>
+            <aside class="panel assistant" aria-labelledby="assistant-heading">
+                <div class="assistant-icon" aria-hidden="true">✦</div>
+                <h2 id="assistant-heading">AI Assistant</h2>
 
-                <p>Ask questions about customers, orders and sales.</p>
+                <p>Ask about your customers, orders and completed sales.</p>
+                <p class="assistant-disclosure">Each question is independent. Answers use database results; check the SQL when accuracy matters.</p>
 
-                <form id="assistant-form">
+                <div id="chat-messages" class="chat-messages" role="log" aria-label="Assistant conversation"></div>
+
+                <form id="assistant-form" class="assistant-form">
                     <label for="question">Your question</label>
 
                     <textarea
@@ -38,14 +63,21 @@
                         required
                     ></textarea>
 
-                    <button type="submit">Ask assistant</button>
+                    <button type="submit">Ask FloorFlow</button>
                 </form>
 
-                <p id="assistant-message" role="status"></p>
-
-                <div id="chat-messages"></div>
-            </section>
+                <p id="assistant-message" class="assistant-state" role="status"></p>
+            </aside>
         </div>
+
+        <noscript>
+            <p class="notice">JavaScript is required to load customers and use the assistant. Please enable it and reload this page.</p>
+        </noscript>
     </main>
+
+    <footer class="site-footer">
+        <span>FloorFlow · Built for the work you do.</span>
+        <span>All prices in SEK, excluding VAT.</span>
+    </footer>
 </body>
 </html>
