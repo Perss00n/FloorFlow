@@ -30,6 +30,7 @@ in SEK excluding VAT.
 
 ```text
 FloorFlow2.0/
+├── .github/workflows/deploy.yml
 ├── public/
 │   ├── index.html
 │   ├── index.js
@@ -183,9 +184,40 @@ URI characters in database passwords. Set `AZURE_OPENAI_ENDPOINT` to the
 resource base URL. Omit `/openai/v1/` and any trailing slash because the
 application appends `/openai/v1/chat/completions`.
 
-### Deploy from Git
+Oryx installs the npm dependencies in Azure for both deployment paths.
+[App Service Node.js build automation](https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs#customize-build-automation)
 
-From the committed project root, create the deployment archive in PowerShell.
+### GitHub Actions Deployment
+
+[Deploy FloorFlow to Azure](.github/workflows/deploy.yml) runs on pushes to
+`main` and can be started manually from the Actions tab using `workflow_dispatch`.
+The deployment job runs only for `main`. The `floorflow-deployment` concurrency
+group prevents overlapping workflow runs and lets an active run finish.
+
+On `ubuntu-latest` with Node.js 24, the job runs `npm ci`, checks `server.js`
+and `public/*.js` with `node --check`, and audits production dependencies
+with `npm audit --omit=dev --audit-level=high`. It packages the same files as
+the manual deployment with `git archive`, lists the ZIP contents, signs in to
+Azure using OIDC with `azure/login@v3`, and deploys the ZIP with `az webapp deploy`.
+
+The workflow reuses the user-assigned managed identity
+`id-floorflow-github-deploy` with the Website Contributor role scoped to the
+App Service. Its `github-v2-main` federated credential is restricted to the
+FloorFlow2.0 repository and its `main` branch. The previous FloorFlow 1.0
+federated credential was removed.
+
+The required GitHub repository secrets are `AZURE_CLIENT_ID`,
+`AZURE_TENANT_ID`, and `AZURE_SUBSCRIPTION_ID`. Production application
+credentials stay exclusively in Azure App Service settings.
+
+Syntax checks and dependency auditing provide limited coverage. Continue
+to verify application behavior manually after deployment. Automatic rollback,
+database migrations and seeding are outside the workflow.
+
+### Manual Azure CLI Deployment
+
+Use this fallback when needed. From the committed project root, create the
+deployment archive in PowerShell.
 
 ```powershell
 git archive --format=zip --output="$env:USERPROFILE\Desktop\FloorFlow2.0-deploy.zip" HEAD public server.js schema.sql package.json package-lock.json
@@ -197,8 +229,7 @@ Inspect the archive and confirm the application files are at its root.
 tar.exe -tf "$env:USERPROFILE\Desktop\FloorFlow2.0-deploy.zip"
 ```
 
-Deploy with Azure CLI. Oryx installs the npm dependencies in Azure.
-[App Service Node.js build automation](https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs#customize-build-automation)
+Deploy with Azure CLI.
 
 ```powershell
 az webapp deploy `
