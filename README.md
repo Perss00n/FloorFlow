@@ -94,12 +94,13 @@ items. The orders include 6 Completed, 3 Pending and 1 Cancelled.
 
 ### Environment Variables
 
-Create a `.env` file in the project root and replace the Azure and demo credential
-placeholders with your own values.
+Create a `.env` file in the project root. Replace the local password
+placeholders with the role passwords from `permissions.sql` and supply your
+own Azure and demo credentials.
 
 ```dotenv
-DATABASE_URL=postgresql://floorflow_app:floorflow_app_dev@127.0.0.1:5433/floorflow
-AI_DATABASE_URL=postgresql://floorflow_ai:floorflow_ai_dev@127.0.0.1:5433/floorflow
+DATABASE_URL=postgresql://floorflow_app:LOCAL_APP_PASSWORD@127.0.0.1:5433/floorflow
+AI_DATABASE_URL=postgresql://floorflow_ai:LOCAL_AI_PASSWORD@127.0.0.1:5433/floorflow
 
 AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 AZURE_OPENAI_API_KEY=your-api-key
@@ -111,7 +112,7 @@ DEMO_PASSWORD=your-strong-password
 PORT=3000
 ```
 
-The sample database credentials are for local development only. Use separate
+Use the local database credentials only for development. Use separate
 credentials for deployed environments and keep `.env` out of version control.
 `PORT` is optional and defaults to `3000`.
 
@@ -123,6 +124,149 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) and enter the configured demo
 credentials.
+
+## Azure Deployment
+
+FloorFlow 2.0 runs at [app-floorflow-demo-6e9587.azurewebsites.net](https://app-floorflow-demo-6e9587.azurewebsites.net).
+The deployment reused the existing Azure infrastructure and required no new
+resources or paid App Service tier.
+
+| Component | Verified configuration |
+|---|---|
+| Region and resource group | Sweden Central, `rg-floorflow-demo` |
+| App Service and plan | `app-floorflow-demo-6e9587` on `asp-floorflow-demo`, Free F1, Linux |
+| Node.js runtime and startup | Node.js 24 LTS (24.22.3 verified), `npm start` |
+| PostgreSQL | `pg-floorflow-demo-6e9587`, PostgreSQL 18.6, database `floorflow_v2` |
+| Azure OpenAI | `oai-floorflow-demo-6e9587`, GPT-5-mini, deployment `floorflow-sql` |
+
+### Database Configuration
+
+The Azure database was initialized manually with `schema.sql` and `seed.sql`.
+The Azure roles and grants were configured manually. The local
+`permissions.sql` targets a different database and different roles.
+
+| Role | Purpose |
+|---|---|
+| `floorflow_admin` | Administration only |
+| `floorflow_v2_app` | Application database access |
+| `floorflow_v2_ai` | Execution of AI-generated SQL |
+
+Both runtime roles have `CONNECT` on `floorflow_v2`, `USAGE` on the application
+schema, and `SELECT` on `customers`, `articles`, `orders` and `order_items`.
+Permission checks confirmed that neither role could insert, update, delete or
+truncate data, create application database objects, or create temporary tables.
+Those checks covered application database isolation. PostgreSQL system
+databases and catalogs have their own access rules.
+
+Both Node.js database connections reached `floorflow_v2` using their respective
+connection strings and negotiated TLS 1.3. The AI connection reported `5s` as
+its statement timeout. This role setting is a configurable default, so its
+value can change.
+
+### App Service Settings
+
+| Required setting | Purpose |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection string for `floorflow_v2_app` |
+| `AI_DATABASE_URL` | PostgreSQL connection string for `floorflow_v2_ai` |
+| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI resource base URL |
+| `AZURE_OPENAI_API_KEY` | Azure OpenAI API key |
+| `AZURE_OPENAI_DEPLOYMENT` | `floorflow-sql` |
+| `DEMO_USERNAME` | Shared demo username |
+| `DEMO_PASSWORD` | Shared demo password |
+
+Additional settings are `NODE_ENV=production`, `ENABLE_ORYX_BUILD=true` and
+`SCM_DO_BUILD_DURING_DEPLOYMENT=true`. Azure supplies the application port.
+
+Both database connection strings use `sslmode=verify-full`. URL-encode reserved
+URI characters in database passwords. Set `AZURE_OPENAI_ENDPOINT` to the
+resource base URL. Omit `/openai/v1/` and any trailing slash because the
+application appends `/openai/v1/chat/completions`.
+
+### Deploy from Git
+
+From the committed project root, create the deployment archive in PowerShell.
+
+```powershell
+git archive --format=zip --output="$env:USERPROFILE\Desktop\FloorFlow2.0-deploy.zip" HEAD public server.js schema.sql package.json package-lock.json
+```
+
+Inspect the archive and confirm the application files are at its root.
+
+```powershell
+tar.exe -tf "$env:USERPROFILE\Desktop\FloorFlow2.0-deploy.zip"
+```
+
+Deploy with Azure CLI. Oryx installs the npm dependencies in Azure.
+[App Service Node.js build automation](https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs#customize-build-automation)
+
+```powershell
+az webapp deploy `
+    --resource-group rg-floorflow-demo `
+    --name app-floorflow-demo-6e9587 `
+    --src-path "$env:USERPROFILE\Desktop\FloorFlow2.0-deploy.zip" `
+    --type zip `
+    --clean true `
+    --restart true
+```
+
+### Troubleshooting
+
+Windows PowerShell `Compress-Archive` produced ZIP entries with incompatible
+directory separators and deployment failed with rsync errors. `git archive`
+produced a working ZIP. The `--clean true` deployment left some FloorFlow 1.0
+files on the server. Those files were inspected and removed manually.
+
+Azure CLI continued reporting that the site was starting after deployment logs
+and instance diagnostics confirmed a successful startup. Check deployment and
+runtime logs before retrying a deployment.
+
+```powershell
+az webapp log deployment show --resource-group rg-floorflow-demo --name app-floorflow-demo-6e9587
+az webapp list-instances --resource-group rg-floorflow-demo --name app-floorflow-demo-6e9587 --output table
+az webapp log tail --resource-group rg-floorflow-demo --name app-floorflow-demo-6e9587
+```
+
+If log streaming is unavailable on Linux, check **Log stream** in the Azure
+portal or use Kudu's diagnostic dump.
+[App Service diagnostic logs](https://learn.microsoft.com/en-us/azure/app-service/troubleshoot-diagnostic-logs)
+
+### Azure Security and Limitations
+
+- App Service enforces HTTPS. HTTP redirects to HTTPS, and Express requires
+  HTTP Basic Authentication for static files and API endpoints. Express serves
+  static content from `public/`, which excludes backend files.
+- PostgreSQL and Azure OpenAI use public endpoints with IP-based firewall
+  rules. Final verification found all 13 App Service outbound IPv4 addresses
+  covered by both services' rules. Azure OpenAI uses a default-deny network
+  ACL. PostgreSQL's option to allow access from all Azure services is off.
+- App Service outbound IPs may be shared with other apps and can change.
+  [App Service IP addresses](https://learn.microsoft.com/en-us/azure/app-service/overview-inbound-outbound-ips)
+- The SCM/Kudu endpoint is publicly reachable at the network level and requires
+  Azure authentication. SCM IP restrictions and disabling publishing
+  credentials were deferred.
+- Basic Authentication uses shared demo credentials without individual user
+  management. Free F1 has limited resources and no Always On support. FloorFlow
+  is a restricted demo with fictional data and is unsuitable for multi-tenant
+  production use.
+
+### Verification and Decommissioning
+
+- Azure contained 5 customers, 10 articles, 10 orders and 37 order items. The
+  six completed orders totaled 259,862.00 SEK excluding VAT.
+- UTF-8 rendering, including `m²`, passed. Authentication, customer and order
+  navigation, AI answers and generated SQL display all worked.
+- HTTP-to-HTTPS redirection and unauthorized API checks passed. Requests for
+  sensitive files returned HTTP 404 after authentication.
+- FloorFlow 1.0 was decommissioned in Azure. Legacy application files and
+  environment variables, the old `floorflow` database, and the old
+  `floorflow_app` and `floorflow_ai` roles were removed. Regression checks passed
+  after cleanup. The original FloorFlow 1.0 repository remains preserved
+  separately.
+
+The Azure environment is temporary and should be removed when it is no longer
+needed. The resource group's `cleanupBy` tag is informational and does not
+automatically delete resources.
 
 ## API Endpoints
 
