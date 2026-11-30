@@ -18,6 +18,7 @@ const moneyFormat = new Intl.NumberFormat('en-US', {
 
 async function loadCustomer() {
     if (!id) {
+        message.classList.add('is-error');
         message.textContent = 'Could not load customer details.';
         return;
     }
@@ -28,6 +29,7 @@ async function loadCustomer() {
         );
 
         if (customerResponse.status === 404) {
+            message.classList.add('is-error');
             message.textContent = 'Customer not found.';
             return;
         }
@@ -95,6 +97,7 @@ async function loadCustomer() {
         ordersTable.hidden = false;
         message.hidden = true;
     } catch {
+        message.classList.add('is-error');
         message.textContent = 'Could not load customer details.';
     }
 }

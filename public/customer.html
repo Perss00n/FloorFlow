@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080D14">
     <title>Customer | FloorFlow</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
@@ -13,12 +14,11 @@
     <header class="site-header">
         <div class="header-inner">
             <a class="brand" href="/">
-                <span class="brand-mark" aria-hidden="true">F</span>FloorFlow
+                <img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34">FloorFlow
             </a>
             <nav aria-label="Main navigation">
                 <a class="nav-link active" href="/">Customers</a>
             </nav>
-            <span class="workspace-label">Customer &amp; order workspace</span>
         </div>
     </header>
 
@@ -31,12 +31,10 @@
         </nav>
 
         <header class="page-heading">
-            <p class="eyebrow">Customer details</p>
             <h1 id="customer-name">Customer</h1>
-            <p class="page-description">Contact details and a clear view of every order.</p>
         </header>
 
-        <section id="customer-contact" class="panel contact-panel" aria-label="Customer contact information" hidden>
+        <section id="customer-contact" class="contact-panel" aria-label="Customer contact information" hidden>
             <dl class="contact-details">
                 <div>
                     <dt>Email address</dt>
@@ -54,7 +52,7 @@
                 <h2 id="orders-heading">
                     Orders <span id="order-count" class="count" hidden></span>
                 </h2>
-                <p>All statuses · Newest first · SEK excluding VAT</p>
+                <p>Newest first · SEK excluding VAT</p>
             </div>
 
             <p id="message" class="orders-state" role="status">Loading customer…</p>
@@ -81,7 +79,7 @@
     </main>
 
     <footer class="site-footer">
-        <span>FloorFlow · Built for the work you do.</span>
+        <span>FloorFlow</span>
         <span>All prices in SEK, excluding VAT.</span>
     </footer>
 </body>

@@ -22,6 +22,7 @@ const quantityFormat = new Intl.NumberFormat('en-US', {
 
 async function loadOrder() {
     if (!id?.trim()) {
+        message.classList.add('is-error');
         message.textContent = 'Could not load order details.';
         return;
     }
@@ -32,6 +33,7 @@ async function loadOrder() {
         );
 
         if (response.status === 404) {
+            message.classList.add('is-error');
             message.textContent = 'Order not found.';
             return;
         }
@@ -107,6 +109,7 @@ async function loadOrder() {
         document.getElementById('items-table').hidden = false;
         message.hidden = true;
     } catch {
+        message.classList.add('is-error');
         message.textContent = 'Could not load order details.';
     }
 }
