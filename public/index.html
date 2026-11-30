@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080D14">
     <meta name="description" content="Browse your flooring customers and their order history with FloorFlow.">
     <title>Customers | FloorFlow</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -15,40 +16,44 @@
     <header class="site-header">
         <div class="header-inner">
             <a class="brand" href="/">
-                <span class="brand-mark" aria-hidden="true">F</span>FloorFlow
+                <img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34">FloorFlow
             </a>
             <nav aria-label="Main navigation">
                 <a class="nav-link" href="/" aria-current="page">Customers</a>
             </nav>
-            <span class="workspace-label">Customer &amp; order workspace</span>
         </div>
     </header>
 
     <main id="main-content" class="page">
         <header class="page-heading">
-            <p class="eyebrow">Your workspace</p>
             <h1>Customers</h1>
-            <p class="page-description">Good work starts with knowing your customers. Find their details and order history here.</p>
+            <p class="page-description">Browse customer details and order history.</p>
         </header>
 
         <div class="overview-layout">
-            <section class="panel" aria-labelledby="directory-heading">
+            <section class="panel directory" aria-labelledby="directory-heading">
                 <div class="directory-heading">
                     <h2 id="directory-heading">
                         Customer directory <span id="customer-count" class="count" hidden></span>
                     </h2>
-                    <p>Select a customer to view their orders.</p>
+                </div>
+                <div class="directory-columns" aria-hidden="true">
+                    <span>Customer</span>
+                    <span>Email address</span>
+                    <span>Phone number</span>
                 </div>
                 <p id="message" class="directory-state" role="status">Loading customers…</p>
                 <ul id="customers" class="customer-list" role="list"></ul>
             </section>
 
             <aside class="panel assistant" aria-labelledby="assistant-heading">
-                <div class="assistant-icon" aria-hidden="true">✦</div>
-                <h2 id="assistant-heading">AI Assistant</h2>
-
-                <p>Ask about your customers, orders and completed sales.</p>
-                <p class="assistant-disclosure">Each question is independent. Answers use database results; check the SQL when accuracy matters.</p>
+                <header class="assistant-heading">
+                    <span class="assistant-icon" aria-hidden="true">✦</span>
+                    <div>
+                        <h2 id="assistant-heading">AI Assistant</h2>
+                        <p>Ask about customers, orders and completed sales.</p>
+                    </div>
+                </header>
 
                 <div id="chat-messages" class="chat-messages" role="log" aria-label="Assistant conversation"></div>
 
@@ -63,10 +68,11 @@
                         required
                     ></textarea>
 
-                    <button type="submit">Ask FloorFlow</button>
+                    <button type="submit">Ask FloorFlow <span aria-hidden="true">↑</span></button>
                 </form>
 
                 <p id="assistant-message" class="assistant-state" role="status"></p>
+                <p class="assistant-disclosure">Each question is independent. Check the SQL behind an answer when accuracy matters.</p>
             </aside>
         </div>
 
@@ -76,7 +82,7 @@
     </main>
 
     <footer class="site-footer">
-        <span>FloorFlow · Built for the work you do.</span>
+        <span>FloorFlow</span>
         <span>All prices in SEK, excluding VAT.</span>
     </footer>
 </body>

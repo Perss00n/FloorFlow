@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080D14">
     <title>Order | FloorFlow</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
@@ -13,12 +14,11 @@
     <header class="site-header">
         <div class="header-inner">
             <a class="brand" href="/">
-                <span class="brand-mark" aria-hidden="true">F</span>FloorFlow
+                <img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34">FloorFlow
             </a>
             <nav aria-label="Main navigation">
                 <a class="nav-link active" href="/">Customers</a>
             </nav>
-            <span class="workspace-label">Customer &amp; order workspace</span>
         </div>
     </header>
 
@@ -32,9 +32,7 @@
         </nav>
 
         <header class="page-heading">
-            <p class="eyebrow">Order details</p>
             <h1 id="order-title">Order</h1>
-            <p class="page-description">Materials, labor and the agreed prices for this order.</p>
         </header>
 
         <section id="order-summary" class="order-summary" aria-label="Order summary" hidden>
@@ -64,10 +62,10 @@
                     </div>
                 </dl>
             </div>
-            <div class="total-panel">
+            <div class="panel total-panel">
                 <p>Order total</p>
                 <strong id="order-total"></strong>
-                <span>SEK excluding VAT · All order items</span>
+                <span>SEK excluding VAT</span>
             </div>
         </section>
 
@@ -76,7 +74,6 @@
                 <h2 id="items-heading">
                     Order items <span id="item-count" class="count"></span>
                 </h2>
-                <p>Materials and labor at their agreed unit prices.</p>
             </div>
 
             <p id="message" class="orders-state" role="status">Loading order…</p>
@@ -103,7 +100,7 @@
     </main>
 
     <footer class="site-footer">
-        <span>FloorFlow · Built for the work you do.</span>
+        <span>FloorFlow</span>
         <span>All prices in SEK, excluding VAT.</span>
     </footer>
 </body>
