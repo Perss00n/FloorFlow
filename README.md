@@ -46,4 +46,14 @@ and integrated the sales assistant. The interface uses HTML, CSS and vanilla
 JavaScript. Node.js and Express serve the app, and PostgreSQL calculates the
 line totals and order totals.
 
-[Marcus Lehm on GitHub](https://github.com/Perss00n)
+## 📫 Contact
+
+Interested in talking about the project, the code, or a potential collaboration?
+
+- **Email:** [Perss00n@gmail.com](mailto:Perss00n@gmail.com)
+- **Website:** [marcuslehm.se](https://marcuslehm.se)
+- **GitHub:** [@Perss00n](https://github.com/Perss00n)
+
+<div align="center">
+
+— *Marcus Lehm · 2026* —
