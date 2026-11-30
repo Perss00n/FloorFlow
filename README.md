@@ -2,7 +2,7 @@
 
 <img src="public/favicon.svg" alt="FloorFlow logo" width="64" />
 
-<h1>FloorFlow 2.0</h1>
+<h1>FloorFlow</h1>
 
 <p><strong>A workspace for customers, flooring orders and sales questions.</strong></p>
 
